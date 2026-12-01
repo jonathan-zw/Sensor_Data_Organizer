@@ -246,8 +246,28 @@ elif page == "⚙️ Organise Data":
         st.write(
             "Your original data will remain unchanged."
         )
+        
+        col1, col2 = st.columns(2)
 
-        if st.button("⚙️ Organise Data", type="primary"):
+        with col1:
+            organise_clicked = st.button(
+                "⚙️ Organise Data",
+                type="primary"
+            )
+
+        with col2:
+            if (
+                "organized_data" in st.session_state
+                and st.session_state.organized_data is not None
+            ):
+                st.download_button(
+                    "⬇️ Download Organised CSV",
+                    data=st.session_state.organized_data.to_csv(index=False).encode("utf-8"),
+                    file_name="organised_sensor_data.csv",
+                    mime="text/csv"
+                )
+
+        if organise_clicked:
 
             with st.spinner("Organising your data. Please wait..."):
 
@@ -299,12 +319,7 @@ elif page == "⚙️ Organise Data":
                 use_container_width=True
             )
 
-            st.download_button(
-                "Download Organised CSV",
-                data=organized.to_csv(index=False).encode("utf-8"),
-                file_name="organised_sensor_data.csv",
-                mime="text/csv"
-            )
+    
 
 
 
