@@ -246,7 +246,7 @@ elif page == "⚙️ Organise Data":
         st.write(
             "Your original data will remain unchanged."
         )
-        
+
         col1, col2 = st.columns(2)
 
         with col1:
@@ -254,18 +254,6 @@ elif page == "⚙️ Organise Data":
                 "⚙️ Organise Data",
                 type="primary"
             )
-
-        with col2:
-            if (
-                "organized_data" in st.session_state
-                and st.session_state.organized_data is not None
-            ):
-                st.download_button(
-                    "⬇️ Download Organised CSV",
-                    data=st.session_state.organized_data.to_csv(index=False).encode("utf-8"),
-                    file_name="organised_sensor_data.csv",
-                    mime="text/csv"
-                )
 
         if organise_clicked:
 
@@ -286,6 +274,20 @@ elif page == "⚙️ Organise Data":
                 except Exception as e:
 
                     st.error(f"Something went wrong: {e}")
+
+        # Download button
+
+        with col2:
+            if (
+                "organized_data" in st.session_state
+                and st.session_state.organized_data is not None
+            ):
+                st.download_button(
+                    "⬇️ Download Organised CSV",
+                    data=st.session_state.organized_data.to_csv(index=False).encode("utf-8"),
+                    file_name="organised_sensor_data.csv",
+                    mime="text/csv"
+                )
 
         # Display results after organisation
 
